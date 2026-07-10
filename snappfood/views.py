@@ -52,10 +52,11 @@ def delivery(url, order_id):
     response = requests.post(
         url, 
         json = {
-            'lat_resturant' : order.restaurant.lat_address,
-            'long_resturant' : order.restaurant.long_address,
-            'order_lat': order.lat_address,
-            'order_long': order.long_address  
+            'origin':(order.restaurant.lat_address, order.restaurant.long_address,),
+            'destination': (order.lat_address,  order.long_address),
+            'user':  order.user,
+            'order_id':order.id,
+            
         }
     )
     return response
